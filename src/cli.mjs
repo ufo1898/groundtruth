@@ -213,7 +213,15 @@ function verify() {
   for (const c of v.checks) {
     console.log(`  ${c.reproduced ? 'OK  ' : 'FAIL'} ${c.key.padEnd(24)} ${String(c.display).slice(0, 40).padEnd(42)} ${c.cites.join(',')}`);
   }
-  console.log(v.ok ? '\nPASS — every figure re-derives from the stored responses.' : '\nFAIL — the memo and the bytes disagree.');
+  if (!v.integrityOk) {
+    console.log(`\nintegrity: ${v.brokenRecords.length} stored response(s) no longer hash to what was recorded when fetched:`);
+    for (const b of v.brokenRecords) console.log(`  - ${b}`);
+  }
+  console.log(
+    v.ok
+      ? '\nPASS — every figure re-derives from the stored responses, and every stored response still hashes to its recorded digest.'
+      : '\nFAIL — the memo and the bytes disagree.'
+  );
   process.exit(v.ok ? 0 : 1);
 }
 

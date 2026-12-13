@@ -4,11 +4,19 @@
   "private": true,
   "type": "module",
   "description": "Token due diligence for Solana where every number traces back to the exact API response that produced it.",
-  "bin": { "groundtruth": "src/cli.mjs" },
-  "scripts": {
-    "inspect": "node src/cli.mjs inspect",
-    "verify": "node src/cli.mjs verify"
+  "bin": {
+    "groundtruth": "src/cli.mjs"
   },
-  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node test/run.mjs",
+    "site": "node scripts/build-site.mjs",
+    "inspect": "node src/cli.mjs inspect",
+    "batch": "node src/cli.mjs batch",
+    "verify": "node src/cli.mjs verify",
+    "show": "node src/cli.mjs show"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "license": "MIT"
 }

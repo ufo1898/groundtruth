@@ -125,6 +125,16 @@ src/cli.mjs        inspect / batch / verify / show
 
 The track asks for agents that do real work with live data and are *grounded, with every number traceable to data rather than invented*. Most agents satisfy that in the prompt. This one satisfies it in the filesystem: the provenance trail is a build artifact, `verify` is a command, and the viewer makes the link between a number and its bytes a single click. The grounding is structural, not a system-prompt request the model can drift from.
 
+## Tests
+
+```bash
+npm test        # offline: no network, no API quota
+```
+
+Three things are asserted, and the second one is the point: a stored run replays to the same facts; **a single mutated byte in any stored response makes `verify` fail**, because the digest recorded at fetch time is re-checked, not just the derived figures; and the holder chart is a pure function of its input (same bytes, byte-identical SVG, cite ids present).
+
+The digest check matters more than it looks. Without it, `verify` would still pass after someone edited a response body whose values happen not to feed the facts you compare — the memo would agree with the bytes while the bytes were no longer the ones that were received.
+
 ## Publishing the site
 
 `node scripts/build-site.mjs` assembles `site/` from `data/` (landing page, `batch.html`, `runs/<id>/`), and the contents are pushed to the `gh-pages` branch. Everything is static and self-contained — no build step, no network at view time.
