@@ -4,12 +4,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export function buildViewer(run, memo, outPath) {
+export function buildViewer(run, memo, outPath, extra = {}) {
   const records = run.prov.records.map((r) => {
     const body = fs.readFileSync(path.join(run.dir, r.bodyPath), 'utf8');
     return { ...r, body };
   });
-  const payload = JSON.stringify({ memo, records }).replace(/</g, '\\u003c');
+  const payload = JSON.stringify({ memo, records, chart: extra.chart || '' }).replace(/</g, '\\u003c');
 
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -95,6 +95,13 @@ function render(md){
 }
 const memoEl=document.getElementById('memo');
 memoEl.innerHTML=render(DATA.memo);
+if(DATA.chart){
+  const h2=[...memoEl.querySelectorAll('h2')].find(e=>/On chain/i.test(e.textContent));
+  const box=document.createElement('div');
+  box.style.cssText='margin:10px 0 4px;overflow-x:auto';
+  box.innerHTML=DATA.chart;
+  if(h2&&h2.nextSibling) memoEl.insertBefore(box,h2.nextSibling); else memoEl.appendChild(box);
+}
 // risk pill
 memoEl.innerHTML=memoEl.innerHTML.replace(/<p>\\*\\*Risk read: ([A-Z]+) \\((\\d+\\/100)\\)\\*\\*([\\s\\S]*?)<\\/p>/,(m,lvl,sc,rest)=>
   '<p><span class="risk '+lvl.toLowerCase()+'">RISK '+lvl+' '+sc+'</span>'+rest+'</p>');

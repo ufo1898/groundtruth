@@ -51,7 +51,7 @@ export function renderMemo(ctx) {
   ].filter(Boolean).join('\n');
 
   const onchainNote = g('sampled_accounts')
-    ? `_Holder figures come from ${g('sampled_accounts').display} token accounts returned by DAS \`getTokenAccounts\`, aggregated by owner. That endpoint returns accounts in address order, not balance order, so the shares below describe the sample; \`top 10 share of total supply\` is the figure to read for concentration, and \`share of supply covered by sample\` tells you how much of the ledger the sample actually saw._`
+    ? `Holder figures come from ${g('sampled_accounts').display} token accounts returned by DAS \`getTokenAccounts\`, aggregated by owner. That endpoint returns accounts in address order, not balance order, so the shares below describe the sample; \`top 10 share of total supply\` is the figure to read for concentration, and \`share of supply covered by sample\` tells you how much of the ledger the sample actually saw.`
     : '';
   const onchain = [
     line('On-chain supply', 'chain_supply'),

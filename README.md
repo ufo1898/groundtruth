@@ -41,8 +41,10 @@ export HELIUS_API_KEY=...          # Solana RPC + DAS
 export COINGECKO_API_KEY=...       # optional; the public tier works but is throttled
 
 node src/cli.mjs inspect DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 --days 30
-node src/cli.mjs verify 2026-12-12T21-06-45_DezXAZ
-node src/cli.mjs show   2026-12-12T21-06-45_DezXAZ
+node src/cli.mjs batch   mints.txt --days 30        # many tokens -> data/index.html
+node src/cli.mjs batch   --reindex                  # rebuild the index from disk, no network
+node src/cli.mjs verify  2026-12-12T21-06-45_DezXAZ
+node src/cli.mjs show    2026-12-12T21-06-45_DezXAZ
 ```
 
 Node 20+. No dependencies — `fetch` is built in.
@@ -56,6 +58,8 @@ Node 20+. No dependencies — `fetch` is built in.
 **On chain** (Helius) — mint authority, freeze authority, on-chain supply. Authorities are the two flags that decide whether a token can be inflated or frozen out from under you, and they are read from the mint account itself, not from a description of it.
 
 **Holder concentration** — the agent reads up to 3,000 token accounts through the DAS `getTokenAccounts` endpoint and **aggregates by owner**. This matters: the plain `getTokenLargestAccounts` call returns *accounts*, so one wallet spread across twenty addresses reads as twenty holders. The memo reports the sample size, the distinct owner count and what share of total supply the sample actually covers, because a 3,000-account sample of a token with 90,000 holders is evidence about the sample, not the population.
+
+**Holder distribution** — the owner aggregates are also drawn as a chart in the viewer: one bar per owner sorted by size, with the cumulative curve over it, so concentration is a shape rather than a number you have to trust. The chart is SVG generated from the same stored bytes, with the record ids printed in the caption.
 
 **Price behaviour** — return over the window, daily volatility from log returns, annualised volatility, up-day ratio, max drawdown, and the volume trend comparing the last third of the window to the first.
 
@@ -103,7 +107,8 @@ src/pipeline.mjs   the derivation stage as one function, shared by run and verif
 src/memo.mjs       renders the memo from facts
 src/verify.mjs     replays derivation over stored bytes, compares, re-hashes
 src/viewer.mjs     builds the self-contained citation viewer
-src/cli.mjs        inspect / verify / show
+src/chart.mjs      holder distribution as SVG, from the same owner aggregates
+src/cli.mjs        inspect / batch / verify / show
 ```
 
 ## Limits, stated plainly
@@ -118,10 +123,25 @@ src/cli.mjs        inspect / verify / show
 
 The track asks for agents that do real work with live data and are *grounded, with every number traceable to data rather than invented*. Most agents satisfy that in the prompt. This one satisfies it in the filesystem: the provenance trail is a build artifact, `verify` is a command, and the viewer makes the link between a number and its bytes a single click. The grounding is structural, not a system-prompt request the model can drift from.
 
+## Batch mode
+
+A single token is a demo; a watchlist is the actual job. `batch` runs the full pipeline per mint — each one its own directory, its own provenance, its own `verify` — and then writes an index page across all of them:
+
+```bash
+cat > mints.txt <<'EOF'
+DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+EOF
+node src/cli.mjs batch mints.txt --days 30
+```
+
+The index sorts nothing away: price, market cap, 24h volume, change, risk band, top-10 share of supply, sample coverage, how many owners hold half the sample, fact count and the verify result, with a link into each token's own viewer. A row is only written as `PASS` if that token's own replay passed. If any token fails, the batch exits non-zero — a watchlist that quietly contains an unverifiable row is worse than no watchlist.
+
 ## Demo runs in this repo
 
 | run | token | facts | verify |
 |---|---|---|---|
 | `2026-12-12T21-06-45_DezXAZ` | BONK | 38 | PASS |
+| `2026-12-13T08-09-36_EPjFWd` | USDC | 38 | PASS |
 
-Open `data/<run-id>/index.html`.
+Open `data/index.html` for the batch view, or `data/<run-id>/index.html` for one token.

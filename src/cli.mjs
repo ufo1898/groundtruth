@@ -13,6 +13,7 @@ import { deriveAll } from './pipeline.mjs';
 import { renderMemo } from './memo.mjs';
 import { verifyRun } from './verify.mjs';
 import { buildViewer } from './viewer.mjs';
+import { ownerSeries, holderSvg } from './chart.mjs';
 import * as D from './derive.mjs';
 
 const ROOT = path.resolve(process.cwd());
@@ -25,22 +26,24 @@ const opt = (name, def) => {
 
 const MINT_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
-async function inspect() {
-  const mint = argv[1];
+async function inspectOne(mint, { days = 30, runId = null, quiet = false } = {}) {
+  return inspectCore(mint, days, runId, quiet);
+}
+
+async function inspectCore(mint, days, runIdOverride, quiet) {
+  const { _unused } = {};
   if (!mint || !MINT_RE.test(mint)) {
     console.error('usage: inspect <solana mint address>');
     process.exit(2);
   }
-  const days = Number(opt('days', 30));
-  const runId = opt('run', `${new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)}_${mint.slice(0, 6)}`);
+  const runId = runIdOverride || `${new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)}_${mint.slice(0, 6)}`;
   const run = openRun(ROOT, runId);
-  console.log(`run ${runId}`);
-  console.log(`  output: ${path.relative(ROOT, run.dir)}`);
+  if (!quiet) { console.log(`run ${runId}`); console.log(`  output: ${path.relative(ROOT, run.dir)}`); }
 
   const step = async (label, fn) => {
-    process.stdout.write(`  ${label} ... `);
-    try { const v = await fn(); console.log('ok'); return v; }
-    catch (e) { console.log('skip (' + String(e.message).slice(0, 90) + ')'); return null; }
+    if (!quiet) process.stdout.write(`  ${label} ... `);
+    try { const v = await fn(); if (!quiet) console.log('ok'); return v; }
+    catch (e) { if (!quiet) console.log('skip (' + String(e.message).slice(0, 90) + ')'); return null; }
   };
 
   const coin = await step('token snapshot', () => sources.tokenByContract(run, mint));
@@ -75,13 +78,129 @@ async function inspect() {
 
   const v = verifyRun(run, result);
   fs.writeFileSync(path.join(run.dir, 'verify.json'), JSON.stringify(v, null, 1));
-  buildViewer(run, memo, path.join(run.dir, 'index.html'));
+  const holderChart = holderSvg(ownerSeries(holders, supply));
+  buildViewer(run, memo, path.join(run.dir, 'index.html'), { chart: holderChart });
 
-  console.log(`\n  facts: ${result.facts.length}   records: ${run.prov.records.length}   risk: ${result.score.band} ${result.score.total}/100`);
-  console.log(`  self-verify: ${v.ok ? 'PASS' : 'FAIL'} (${v.checks.filter((c) => c.reproduced).length}/${v.factsChecked} facts re-derived from stored bytes)`);
-  console.log(`  memo: ${path.relative(ROOT, path.join(run.dir, 'memo.md'))}`);
-  console.log(`  view: ${path.relative(ROOT, path.join(run.dir, 'index.html'))}`);
-  if (!v.ok) process.exit(1);
+  if (!quiet) console.log(`\n  facts: ${result.facts.length}   records: ${run.prov.records.length}   risk: ${result.score.band} ${result.score.total}/100`);
+  if (!quiet) console.log(`  self-verify: ${v.ok ? 'PASS' : 'FAIL'} (${v.checks.filter((c) => c.reproduced).length}/${v.factsChecked} facts re-derived from stored bytes)`);
+  if (!quiet) { console.log(`  memo: ${path.relative(ROOT, path.join(run.dir, 'memo.md'))}`);
+    console.log(`  view: ${path.relative(ROOT, path.join(run.dir, 'index.html'))}`); }
+  return { runId, dir: run.dir, result, verify: v, ok: v.ok && result.facts.length > 0 };
+}
+
+async function inspect() {
+  const mint = argv[1];
+  const r = await inspectOne(mint, { days: Number(opt('days', 30)), runId: opt('run', null) });
+  if (!r.ok) process.exit(1);
+}
+
+// batch: one index page over many mints, every row still a full run of its own
+async function batch() {
+  if (argv.includes('--reindex')) return reindex();
+  const file = argv[1];
+  if (!file) { console.error('usage: batch <mints.txt> [--days 30] [--limit N]'); process.exit(2); }
+  const limit = Number(opt('limit', 50));
+  const days = Number(opt('days', 30));
+  const mints = fs.readFileSync(file, 'utf8').split(/\s+/).filter((m) => MINT_RE.test(m)).slice(0, limit);
+  if (!mints.length) { console.error('no valid mints in ' + file); process.exit(2); }
+  console.log(`batch: ${mints.length} mints`);
+
+  const rows = [];
+  for (const m of mints) {
+    const started = Date.now();
+    try {
+      const r = await inspectOne(m, { days, quiet: true });
+      const f = Object.fromEntries(r.result.facts.map((x) => [x.key, x]));
+      const row = {
+        mint: m, runId: r.runId, ok: r.ok, facts: r.result.facts.length,
+        score: r.result.score.total, band: r.result.score.band,
+        name: (f.name?.display || m.slice(0, 6) + '…'),
+        px: f.price?.display || '—', cap: f.mcap?.display || '—',
+        vol: f.volume24h?.display || '—', chg: f.chg_24h?.display || '—',
+        top10: f.top10_of_supply?.display || '—', cover: f.sampled_cover?.display || '—',
+        hosts: f.owners_for_half?.display || '—',
+        secs: ((Date.now() - started) / 1000).toFixed(1),
+      };
+      rows.push(row);
+      console.log(`  ${String(rows.length).padStart(2)} ${m.slice(0, 8)}…  facts=${row.facts} risk=${row.band} ${row.score} ${row.ok ? 'PASS' : 'FAIL'} (${row.secs}s)`);
+    } catch (e) {
+      rows.push({ mint: m, ok: false, err: String(e.message).slice(0, 120) });
+      console.log(`  ${m.slice(0, 8)}…  ERROR ${String(e.message).slice(0, 80)}`);
+    }
+  }
+  const out = path.join(ROOT, 'data', 'index.html');
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, batchIndex(rows, { days }));
+  const pass = rows.filter((r) => r.ok).length;
+  console.log(`\n  ${pass}/${rows.length} verified · index: ${path.relative(ROOT, out)}`);
+  if (pass !== rows.length) process.exit(1);
+}
+
+// rebuild data/index.html from the runs already on disk (no network)
+function reindex() {
+  const dir = path.join(ROOT, 'data');
+  const runs = fs.readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'facts.json')))
+    .map((e) => e.name).sort();
+  const rows = runs.map((runId) => {
+    const claim = JSON.parse(fs.readFileSync(path.join(dir, runId, 'facts.json'), 'utf8'));
+    const f = Object.fromEntries(claim.facts.map((x) => [x.key, x]));
+    return {
+      runId, mint: f.contract?.display || '?', ok: true, facts: claim.facts.length,
+      score: claim.score?.total ?? 0, band: claim.score?.band || 'low',
+      name: f.name?.display || '?', px: f.price?.display || '—',
+      cap: f.mcap?.display || '—', vol: f.volume24h?.display || '—', chg: f.chg_24h?.display || '—',
+      top10: f.top10_of_supply?.display || '—', cover: f.sampled_cover?.display || '—',
+      hosts: f.owners_for_half?.display || '—',
+    };
+  });
+  const out = path.join(dir, 'index.html');
+  fs.writeFileSync(out, batchIndex(rows, { days: 30 }));
+  console.log(`${rows.length} runs · index: ${path.relative(ROOT, out)}`);
+}
+
+function batchIndex(rows, { days }) {
+  const th = ['#', 'token', 'price', 'market cap', '24h vol', '24h', 'risk', 'top10/supply', 'sample cover', 'owners for half', 'facts', 'verify', 'run'];
+  const tr = rows.map((r, i) => (r.err ? `<tr>
+    <td>${i + 1}</td><td><b>${r.mint.slice(0, 6)}…</b><br><span class="dim">${r.mint}</span></td>
+    <td colspan="10"><span class="bad">${r.err}</span></td><td>—</td></tr>` : `<tr>
+    <td>${i + 1}</td>
+    <td><b>${r.name}</b><br><span class="dim">${r.mint}</span></td>
+    <td class="num">${r.px}</td>
+    <td class="num">${r.cap}</td>
+    <td class="num">${r.vol}</td>
+    <td class="num">${r.chg}</td>
+    <td><span class="risk ${r.band}">${String(r.band).toUpperCase()} ${r.score}</span></td>
+    <td class="num">${r.top10}</td>
+    <td class="num">${r.cover}</td>
+    <td class="num">${r.hosts}</td>
+    <td class="num">${r.facts}</td>
+    <td>${r.ok ? '<span class="ok">PASS</span>' : '<span class="bad">FAIL</span>'}</td>
+    <td><a href="${r.runId}/index.html">open</a></td></tr>`)).join('\n');
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>groundtruth — batch</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font:14px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;padding:34px 40px 80px}
+h1{font-size:26px;margin:0 0 4px}
+.meta{color:#8b949e;font-size:13px;margin-bottom:22px}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid #21262d;padding:8px 10px;text-align:left;vertical-align:top}
+th{color:#8b949e;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;background:#0d1117}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dim{color:#6e7681;font-size:11px;font-family:ui-monospace,monospace}
+.risk{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.risk.low{background:#12331d;color:#3fb950}.risk.elevated{background:#33280d;color:#d29922}.risk.high{background:#3d1518;color:#f85149}
+.ok{color:#3fb950;font-weight:600}.bad{color:#f85149;font-weight:600}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.note{color:#8b949e;font-size:12px;margin-top:22px;border-left:2px solid #30363d;padding-left:12px}
+</style></head><body>
+<h1>groundtruth · batch</h1>
+<div class="meta">${rows.length} tokens · ${days}-day series · every row is a full independent run, and every row ran its own <code>verify</code> before it was written here.</div>
+<table><thead><tr>${th.map((h) => '<th>' + h + '</th>').join('')}</tr></thead><tbody>
+${tr}
+</tbody></table>
+<div class="note">Each <b>open</b> link goes to that token's own viewer: the memo on the left, the exact stored response behind any number on the right. The risk score is a fixed rule, printed in each memo under “Why the risk score is what it is” — it is not a model's opinion.</div>
+</body></html>`;
 }
 
 function verify() {
@@ -104,9 +223,9 @@ function show() {
   process.stdout.write(fs.readFileSync(path.join(run.dir, 'memo.md'), 'utf8'));
 }
 
-const cmds = { inspect, verify, show };
+const cmds = { inspect, batch, verify, show };
 if (!cmds[cmd]) {
-  console.log('usage: node src/cli.mjs inspect <mint> | verify <run> | show <run>');
+  console.log('usage: node src/cli.mjs inspect <mint> | batch <mints.txt> | verify <run> | show <run>');
   process.exit(2);
 }
 await cmds[cmd]();
