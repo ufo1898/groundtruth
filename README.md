@@ -1,5 +1,7 @@
 # groundtruth
 
+**Live, no clone needed: https://ufo1898.github.io/groundtruth/** — landing page, the batch view, and both runs with clickable citations.
+
 **A token due-diligence agent for Solana where every number can be traced back to the exact API response that produced it — and re-derived later, offline.**
 
 Built for the [Coingecko API × Superteam Solana Hackathon](https://superteam.fun/earn/hackathon/long-tail), tracks **AI Agents** and **Analytics, Data & Media**.
@@ -122,6 +124,10 @@ src/cli.mjs        inspect / batch / verify / show
 ## Why this belongs in an agents track
 
 The track asks for agents that do real work with live data and are *grounded, with every number traceable to data rather than invented*. Most agents satisfy that in the prompt. This one satisfies it in the filesystem: the provenance trail is a build artifact, `verify` is a command, and the viewer makes the link between a number and its bytes a single click. The grounding is structural, not a system-prompt request the model can drift from.
+
+## Publishing the site
+
+`node scripts/build-site.mjs` assembles `site/` from `data/` (landing page, `batch.html`, `runs/<id>/`), and the contents are pushed to the `gh-pages` branch. Everything is static and self-contained — no build step, no network at view time.
 
 ## Batch mode
 
