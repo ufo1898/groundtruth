@@ -1,0 +1,26 @@
+1
+00:00:01,000 --> 00:00:07,600
+Every AI agent that reports a token's numbers can invent them. This one cannot.
+
+2
+00:00:09,200 --> 00:00:32,800
+One command. Token snapshot, price series, mint account, holders, supply, comparables.
+Every HTTP call is stored with its URL, parameters, status, time and a sha256 of the body.
+
+3
+00:00:34,400 --> 00:01:01,800
+38 facts, each a pure function of the stored bytes, each carrying the record ids it read.
+
+4
+00:01:03,600 --> 00:01:34,800
+Click a record id: the exact URL, the parameters actually sent, the sha256, the raw JSON.
+Disagree with a figure? You have the bytes to prove it.
+
+5
+00:01:36,600 --> 00:02:11,800
+Verify replays the derivation offline, against the stored responses. 38 of 38 reproduce.
+Edit one byte under raw/ and the corresponding fact turns to FAIL.
+
+6
+00:02:14,000 --> 00:02:31,000
+Grounded is not a prompt instruction here. It is a build artifact you can run.
