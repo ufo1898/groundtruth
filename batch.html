@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>groundtruth — batch view</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font:14px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;padding:34px 40px 80px}
+h1{font-size:26px;margin:0 0 4px}
+.meta{color:#8b949e;font-size:13px;margin-bottom:22px}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid #21262d;padding:8px 10px;text-align:left;vertical-align:top}
+th{color:#8b949e;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;background:#0d1117}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dim{color:#6e7681;font-size:11px;font-family:ui-monospace,monospace}
+.risk{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.risk.low{background:#12331d;color:#3fb950}.risk.elevated{background:#33280d;color:#d29922}.risk.high{background:#3d1518;color:#f85149}
+.ok{color:#3fb950;font-weight:600}.bad{color:#f85149;font-weight:600}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.note{color:#8b949e;font-size:12px;margin-top:22px;border-left:2px solid #30363d;padding-left:12px}
+</style></head><body>
+<h1>groundtruth · batch</h1>
+<div class="meta">2 tokens · 30-day series · every row is a full independent run, and every row ran its own <code>verify</code> before it was written here.</div>
+<table><thead><tr><th>#</th><th>token</th><th>price</th><th>market cap</th><th>24h vol</th><th>24h</th><th>risk</th><th>top10/supply</th><th>sample cover</th><th>owners for half</th><th>facts</th><th>verify</th><th>run</th></tr></thead><tbody>
+<tr>
+    <td>1</td>
+    <td><b>Bonk (BONK)</b><br><span class="dim">DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263</span></td>
+    <td class="num">$0.000001890</td>
+    <td class="num">$166.25M</td>
+    <td class="num">$10.73M</td>
+    <td class="num">1.13%</td>
+    <td><span class="risk low">LOW 0</span></td>
+    <td class="num">0.25%</td>
+    <td class="num">0.3%</td>
+    <td class="num">1</td>
+    <td class="num">38</td>
+    <td><span class="ok">PASS</span></td>
+    <td><a href="runs/2026-12-12T21-06-45_DezXAZ/index.html">open</a></td></tr>
+<tr>
+    <td>2</td>
+    <td><b>USDC (USDC)</b><br><span class="dim">EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</span></td>
+    <td class="num">$1.00</td>
+    <td class="num">$69.72B</td>
+    <td class="num">$5.34B</td>
+    <td class="num">-0.01%</td>
+    <td><span class="risk elevated">ELEVATED 50</span></td>
+    <td class="num">0.02%</td>
+    <td class="num"><0.1%</td>
+    <td class="num">2</td>
+    <td class="num">38</td>
+    <td><span class="ok">PASS</span></td>
+    <td><a href="runs/2026-12-13T08-09-36_EPjFWd/index.html">open</a></td></tr>
+</tbody></table>
+<div class="note">Each <b>open</b> link goes to that token's own viewer: the memo on the left, the exact stored response behind any number on the right. The risk score is a fixed rule, printed in each memo under “Why the risk score is what it is” — it is not a model's opinion.</div>
+</body></html>
