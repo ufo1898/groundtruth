@@ -125,6 +125,10 @@ src/cli.mjs        inspect / batch / verify / show
 
 The track asks for agents that do real work with live data and are *grounded, with every number traceable to data rather than invented*. Most agents satisfy that in the prompt. This one satisfies it in the filesystem: the provenance trail is a build artifact, `verify` is a command, and the viewer makes the link between a number and its bytes a single click. The grounding is structural, not a system-prompt request the model can drift from.
 
+## A 60-second tour
+
+[`demo/groundtruth-live.mp4`](demo/groundtruth-live.mp4) — the live site, the citation trail, batch output, the test suite, and a response body edited by one number to show `verify` refusing it.
+
 ## Tests
 
 ```bash
