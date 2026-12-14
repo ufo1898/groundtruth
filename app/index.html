@@ -265,7 +265,7 @@ function openSheet(t, f) {
   s.appendChild(el('div', 'sub', esc(f.value) + (f.unit ? ' ' + esc(f.unit) : '')));
   if (f.formula) s.appendChild(el('div', 'formula', 'derived: ' + esc(f.formula)));
   for (const id of f.cites) {
-    const r = DB.records[id];
+    const r = (t.records || {})[id] || DB.records?.[id];
     if (!r) { s.appendChild(el('div', 'rec', `<div class="id">${esc(id)}</div><div class="u">record not in this build</div>`)); continue; }
     const box = el('div', 'rec');
     box.appendChild(el('div', 'id', esc(id)));
