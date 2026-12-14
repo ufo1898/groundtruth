@@ -127,6 +127,15 @@ h3{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)
 .toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 90px);transform:translate(-50%,20px);background:#1b2430;
   color:var(--fg);padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;transition:.25s;z-index:90;border:1px solid var(--line)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.attest{margin:22px 0 6px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#0d131b}
+.attest .ah{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5c6b80;margin-bottom:6px}
+.attest .ap{font-size:12.5px;line-height:1.5;color:#8593a6}
+.attest .al{margin:10px 0 4px;font-size:12px;color:#8593a6;word-break:break-all}
+.attest .al .ok{color:var(--green);font-weight:600;margin-bottom:2px}
+.attest .al .sig{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#6f7f95;font-size:11px}
+.attest .al .who{color:#55606f;margin-top:2px}
+.attest .abtn{margin-top:10px;width:100%;padding:11px;border-radius:10px;border:1px solid #2a3a4e;background:#16202c;color:#dfe8f3;font-size:13px;font-weight:600}
+.attest .abtn:active{background:#1d2a38}
 footer{color:#43526a;font-size:11px;text-align:center;margin-top:26px;line-height:1.6}
 </style>
 </head>
@@ -180,6 +189,45 @@ const bandColor = (b) => b === 'low' ? 'var(--green)' : b === 'elevated' || b ==
 const pct = (v) => v == null ? '—' : (v * 100).toFixed(2) + '%';
 const money = (v) => v == null ? '—' : (v >= 1e9 ? '$' + (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : v >= 1 ? '$' + v.toFixed(2) : '$' + v.toPrecision(4));
 const short = (a) => a ? a.slice(0, 4) + '…' + a.slice(-4) : null;
+
+// —— wallet (Phantom / Solflare / Backpack inject window.solana; Seeker wallets expose the same) ——
+const WALLET = { pub: localStorage.getItem('gt:pub') || null };
+const KEY = 'gt:attest';
+const store = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+const attestFor = (mint) => store()[mint] || null;
+function b58(bytes) {
+  const A = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  let n = 0n; for (const b of bytes) n = n * 256n + BigInt(b);
+  let s = ''; while (n > 0n) { s = A[Number(n % 58n)] + s; n /= 58n; }
+  for (const b of bytes) { if (b !== 0) break; s = '1' + s; }
+  return s || '1';
+}
+async function wallet() {
+  const p = window.solana || window.phantom?.solana;
+  if (!p) throw new Error('No Solana wallet in this browser — open in Phantom, Solflare or Backpack');
+  if (!p.publicKey) await p.connect();
+  WALLET.pub = p.publicKey.toString();
+  localStorage.setItem('gt:pub', WALLET.pub);
+  return p;
+}
+async function attest(t, btn) {
+  const label = btn.textContent; btn.textContent = 'waiting for wallet…'; btn.disabled = true;
+  try {
+    const p = await wallet();
+    const digest = [t.mint, t.risk.band, t.risk.total, DB.generatedAt].join('|');
+    const msg = new TextEncoder().encode('groundtruth check-in\n' + digest);
+    const res = await p.signMessage(msg, 'utf8');
+    const sig = b58(res.signature || res);
+    const at = new Date().toISOString();
+    const all = store(); all[t.mint] = { sig, at, pub: WALLET.pub, digest };
+    localStorage.setItem(KEY, JSON.stringify(all));
+    toast('check-in signed');
+    openToken(t);
+  } catch (e) {
+    toast(String(e.message || e).slice(0, 90));
+    btn.textContent = label; btn.disabled = false;
+  }
+}
 
 function render() {
   const list = $('#list'); list.innerHTML = '';
@@ -254,6 +302,25 @@ function openToken(t) {
     }
     b.appendChild(box);
   }
+  // —— wallet attestation ——
+  const at = el('div', 'attest');
+  const rec = attestFor(t.mint);
+  at.appendChild(el('div', 'ah', 'Sign a check-in'));
+  at.appendChild(el('div', 'ap', 'Connect a Solana wallet and sign the digest of this card. The signature stays on this device; it is proof you looked at this mint at this moment, signed by your key.'));
+  const line = el('div', 'al');
+  if (rec) {
+    line.appendChild(el('div', 'ok', '✓ signed ' + rec.at.slice(0, 16).replace('T', ' ') + ' UTC'));
+    line.appendChild(el('div', 'sig', rec.sig.slice(0, 44) + '…'));
+    line.appendChild(el('div', 'who', rec.pub));
+  } else {
+    line.appendChild(el('div', 'who', WALLET.pub ? 'wallet ' + WALLET.pub.slice(0, 4) + '…' + WALLET.pub.slice(-4) : 'no wallet connected'));
+  }
+  at.appendChild(line);
+  const btn = el('button', 'abtn', rec ? 'Sign again' : (WALLET.pub ? 'Sign with ' + WALLET.pub.slice(0, 4) + '…' : 'Connect wallet'));
+  btn.onclick = () => attest(t, btn);
+  at.appendChild(btn);
+  b.appendChild(at);
+
   b.appendChild(el('footer', null, 'Fetched ' + DB.generatedAt.slice(0, 10) + ' · replayed offline before publishing · tap any value for its source'));
   $('#detail').classList.add('on');
   $('#detail').scrollTop = 0;
