@@ -1,0 +1,145 @@
+{
+ "runId": "2026-12-15T00-09-32_WETZjt",
+ "createdAt": "2026-12-15T00:09:32.642Z",
+ "records": [
+  {
+   "id": "coingecko-001",
+   "source": "coingecko",
+   "method": "GET",
+   "url": "https://api.coingecko.com/api/v3/coins/solana/contract/WETZjtprkDMCcUxPi9PfWnowMRZkiGGHDb9rABuRZ2U?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false",
+   "params": {
+    "localization": "false",
+    "tickers": "false",
+    "market_data": "true",
+    "community_data": "false",
+    "developer_data": "false"
+   },
+   "status": 200,
+   "fetchedAt": "2026-12-15T00:09:33.057Z",
+   "bodySha256": "800ecd9b2cc902506c1c520eb5149db1027cfe1c9ba5ad7f5d8de864e4534e32",
+   "bytes": 27385,
+   "bodyPath": "raw/coingecko-001.json",
+   "note": "token identity + market snapshot"
+  },
+  {
+   "id": "coingecko-002",
+   "source": "coingecko",
+   "method": "GET",
+   "url": "https://api.coingecko.com/api/v3/coins/humidifi/market_chart?vs_currency=usd&days=30&interval=daily",
+   "params": {
+    "vs_currency": "usd",
+    "days": "30",
+    "interval": "daily"
+   },
+   "status": 200,
+   "fetchedAt": "2026-12-15T00:10:54.004Z",
+   "bodySha256": "331cc8b7dd3d108acf90eb2530751b80949bff47eae515078c01d619ff73d9c2",
+   "bytes": 3280,
+   "bodyPath": "raw/coingecko-002.json",
+   "note": "30d price and volume series"
+  },
+  {
+   "id": "helius-003",
+   "source": "helius",
+   "method": "getAccountInfo",
+   "url": "https://mainnet.helius-rpc.com/?api-key=***",
+   "params": [
+    "WETZjtprkDMCcUxPi9PfWnowMRZkiGGHDb9rABuRZ2U",
+    {
+     "encoding": "jsonParsed"
+    }
+   ],
+   "status": 200,
+   "fetchedAt": "2026-12-15T00:10:54.102Z",
+   "bodySha256": "8b8208369c514028b79b4167b496f156a847a2bc8d8dd1f0c1cc1a19314a8b40",
+   "bytes": 417,
+   "bodyPath": "raw/helius-003.json",
+   "note": "mint authority and supply"
+  },
+  {
+   "id": "helius-004",
+   "source": "helius",
+   "method": "getTokenAccounts",
+   "url": "https://mainnet.helius-rpc.com/?api-key=***",
+   "params": {
+    "mint": "WETZjtprkDMCcUxPi9PfWnowMRZkiGGHDb9rABuRZ2U",
+    "limit": 1000,
+    "page": 1
+   },
+   "status": 200,
+   "fetchedAt": "2026-12-15T00:10:57.396Z",
+   "bodySha256": "a2f307855e25429b4373eb128b4929cca3e32cf2116031293b2802a3ab298e7d",
+   "bytes": 219455,
+   "bodyPath": "raw/helius-004.json",
+   "note": "holder page 1"
+  },
+  {
+   "id": "helius-005",
+   "source": "helius",
+   "method": "getTokenAccounts",
+   "url": "https://mainnet.helius-rpc.com/?api-key=***",
+   "params": {
+    "mint": "WETZjtprkDMCcUxPi9PfWnowMRZkiGGHDb9rABuRZ2U",
+    "limit": 1000,
+    "page": 2
+   },
+   "status": 200,
+   "fetchedAt": "2026-12-15T00:11:03.002Z",
+   "bodySha256": "e1062345ff321b2a22175e395066bbdf43a78a725047f5defbff62e3dfc67324",
+   "bytes": 219753,
+   "bodyPath": "raw/helius-005.json",
+   "note": "holder page 2"
+  },
+  {
+   "id": "helius-006",
+   "source": "helius",
+   "method": "getTokenAccounts",
+   "url": "https://mainnet.helius-rpc.com/?api-key=***",
+   "params": {
+    "mint": "WETZjtprkDMCcUxPi9PfWnowMRZkiGGHDb9rABuRZ2U",
+    "limit": 1000,
+    "page": 3
+   },
+   "status": 200,
+   "fetchedAt": "2026-12-15T00:11:04.767Z",
+   "bodySha256": "953b77560ded8a177ccc2934f884e2d063b0bcbb76f22488b4277c2d5f7afb4d",
+   "bytes": 219620,
+   "bodyPath": "raw/helius-006.json",
+   "note": "holder page 3"
+  },
+  {
+   "id": "helius-007",
+   "source": "helius",
+   "method": "getTokenSupply",
+   "url": "https://mainnet.helius-rpc.com/?api-key=***",
+   "params": [
+    "WETZjtprkDMCcUxPi9PfWnowMRZkiGGHDb9rABuRZ2U"
+   ],
+   "status": 200,
+   "fetchedAt": "2026-12-15T00:11:04.911Z",
+   "bodySha256": "f4c87a2eec4b17cd9cb233ba35da754cc797fe955bec65f7f490efe647c25547",
+   "bytes": 200,
+   "bodyPath": "raw/helius-007.json",
+   "note": "supply and decimals"
+  },
+  {
+   "id": "coingecko-008",
+   "source": "coingecko",
+   "method": "GET",
+   "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=solana%2Cbitcoin&price_change_percentage=24h%2C7d&per_page=2&page=1",
+   "params": {
+    "vs_currency": "usd",
+    "ids": "solana,bitcoin",
+    "price_change_percentage": "24h,7d",
+    "per_page": "2",
+    "page": "1"
+   },
+   "status": 200,
+   "fetchedAt": "2026-12-15T00:11:05.343Z",
+   "bodySha256": "75970c8a45ffcef38447681177a5e554c671b027131bb86052f659a59be6dd29",
+   "bytes": 1759,
+   "bodyPath": "raw/coingecko-008.json",
+   "note": "comparable snapshot"
+  }
+ ]
+}

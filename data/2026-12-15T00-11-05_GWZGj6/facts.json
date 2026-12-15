@@ -1,0 +1,361 @@
+{
+ "facts": [
+  {
+   "key": "name",
+   "label": "Token",
+   "value": "Lingo (LINGO)",
+   "display": "Lingo (LINGO)",
+   "unit": null,
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": null
+  },
+  {
+   "key": "chain",
+   "label": "Chain",
+   "value": "solana",
+   "display": "solana",
+   "unit": null,
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": null
+  },
+  {
+   "key": "contract",
+   "label": "Contract",
+   "value": "GWZGj6AM4pkWxQW6bifE6JChSRf2hEQFWFkYC4REaL7H",
+   "display": "GWZGj6AM4pkWxQW6bifE6JChSRf2hEQFWFkYC4REaL7H",
+   "unit": null,
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": null
+  },
+  {
+   "key": "categories",
+   "label": "Categories",
+   "value": [
+    "Solana Ecosystem",
+    "Real World Assets (RWA)",
+    "Base Ecosystem",
+    "RWA Protocol",
+    "Base Native"
+   ],
+   "display": "Solana Ecosystem, Real World Assets (RWA), Base Ecosystem, RWA Protocol",
+   "unit": null,
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": null
+  },
+  {
+   "key": "price",
+   "label": "Price",
+   "value": 0.01035482,
+   "display": "$0.01",
+   "unit": "usd",
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": null
+  },
+  {
+   "key": "mcap",
+   "label": "Market cap",
+   "value": 7338861,
+   "display": "$7.34M",
+   "unit": "usd",
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": null
+  },
+  {
+   "key": "fdv",
+   "label": "Fully diluted valuation",
+   "value": 7338861,
+   "display": "$7.34M",
+   "unit": "usd",
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": null
+  },
+  {
+   "key": "volume24h",
+   "label": "24h volume",
+   "value": 136664,
+   "display": "$136.66K",
+   "unit": "usd",
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": null
+  },
+  {
+   "key": "turnover",
+   "label": "24h volume / market cap",
+   "value": 0.018621963271957323,
+   "display": "1.86%",
+   "unit": "pct",
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": "total_volume.usd / market_cap.usd"
+  },
+  {
+   "key": "chg_24h",
+   "label": "24h change",
+   "value": 0.08385020000000001,
+   "display": "8.39%",
+   "unit": "pct",
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": "price_change_percentage_24h"
+  },
+  {
+   "key": "chg_7d",
+   "label": "7d change",
+   "value": 0.012181599999999999,
+   "display": "1.22%",
+   "unit": "pct",
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": "price_change_percentage_7d"
+  },
+  {
+   "key": "chg_30d",
+   "label": "30d change",
+   "value": -0.1991437,
+   "display": "-19.91%",
+   "unit": "pct",
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": "price_change_percentage_30d"
+  },
+  {
+   "key": "ath",
+   "label": "All-time high",
+   "value": 0.686987,
+   "display": "$0.69",
+   "unit": "usd",
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": null
+  },
+  {
+   "key": "from_ath",
+   "label": "Drawdown from ATH",
+   "value": -0.984927196584506,
+   "display": "-98.49%",
+   "unit": "pct",
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": "current_price.usd / ath.usd - 1"
+  },
+  {
+   "key": "circ",
+   "label": "Circulating supply",
+   "value": 708738654.54906,
+   "display": "708.74M",
+   "unit": "token",
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": null
+  },
+  {
+   "key": "total_supply",
+   "label": "Total supply",
+   "value": 708738654.54906,
+   "display": "708.74M",
+   "unit": "token",
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": null
+  },
+  {
+   "key": "float",
+   "label": "Float (circulating / total)",
+   "value": 1,
+   "display": "100.00%",
+   "unit": "pct",
+   "cites": [
+    "coingecko-001"
+   ],
+   "formula": "circulating_supply / total_supply"
+  },
+  {
+   "key": "mint_authority",
+   "label": "Mint authority",
+   "value": "GVnWsMAzozPcCBNaBiXdMbxjDeR2dtN36jh5cLPgRkZE",
+   "display": "GVnWsMAzozPcCBNaBiXdMbxjDeR2dtN36jh5cLPgRkZE",
+   "unit": null,
+   "cites": [
+    "helius-002"
+   ],
+   "formula": "data.parsed.info.mintAuthority"
+  },
+  {
+   "key": "freeze_authority",
+   "label": "Freeze authority",
+   "value": "revoked",
+   "display": "revoked",
+   "unit": null,
+   "cites": [
+    "helius-002"
+   ],
+   "formula": "data.parsed.info.freezeAuthority"
+  },
+  {
+   "key": "chain_supply",
+   "label": "On-chain supply",
+   "value": 2738580.360407061,
+   "display": "2.74M",
+   "unit": "token",
+   "cites": [
+    "helius-002"
+   ],
+   "formula": "supply / 10^decimals"
+  },
+  {
+   "key": "decimals",
+   "label": "Decimals",
+   "value": 9,
+   "display": "9",
+   "unit": null,
+   "cites": [
+    "helius-002"
+   ],
+   "formula": null
+  },
+  {
+   "key": "sampled_accounts",
+   "label": "Token accounts read",
+   "value": 860,
+   "display": "860",
+   "unit": null,
+   "cites": [
+    "helius-003"
+   ],
+   "formula": "sum(len(getTokenAccounts.result.token_accounts))"
+  },
+  {
+   "key": "sampled_owners",
+   "label": "Distinct owners in sample",
+   "value": 859,
+   "display": "859",
+   "unit": null,
+   "cites": [
+    "helius-003"
+   ],
+   "formula": "count(distinct owner)"
+  },
+  {
+   "key": "sampled_cover",
+   "label": "Share of supply covered by sample",
+   "value": 0.8376214422448656,
+   "display": "83.8%",
+   "unit": "pct",
+   "cites": [
+    "helius-003",
+    "helius-004"
+   ],
+   "formula": "sum(amount)/10^decimals / getTokenSupply.uiAmount"
+  },
+  {
+   "key": "top1_share",
+   "label": "Largest owner share of sample",
+   "value": 0.19971268910200385,
+   "display": "19.97%",
+   "unit": "pct",
+   "cites": [
+    "helius-003"
+   ],
+   "formula": "owners[0].amt / sum(owners)"
+  },
+  {
+   "key": "top10_share",
+   "label": "Top 10 owners share of sample",
+   "value": 0.6326073962837894,
+   "display": "63.26%",
+   "unit": "pct",
+   "cites": [
+    "helius-003"
+   ],
+   "formula": "sum(owners[0:10]) / sum(owners)"
+  },
+  {
+   "key": "top10_owner",
+   "label": "Largest owner",
+   "value": "4fjKdz14Hcj9JGh6uxEFZQL9LefEXmjgmYgoF6sRZuS9",
+   "display": "4fjKdz14…ZuS9",
+   "unit": null,
+   "cites": [
+    "helius-003"
+   ],
+   "formula": null
+  },
+  {
+   "key": "top10_of_supply",
+   "label": "Top 10 owners share of total supply",
+   "value": 0.5298855196499969,
+   "display": "52.99%",
+   "unit": "pct",
+   "cites": [
+    "helius-003",
+    "helius-004"
+   ],
+   "formula": "sum(owners[0:10])/10^decimals / totalSupply"
+  },
+  {
+   "key": "owners_for_half",
+   "label": "Owners holding half of sample",
+   "value": 6,
+   "display": "6",
+   "unit": null,
+   "cites": [
+    "helius-003"
+   ],
+   "formula": "count of top owners until cumulative >= 50%"
+  }
+ ],
+ "score": {
+  "total": 45,
+  "band": "elevated",
+  "rules": [
+   {
+    "id": "mint_authority_live",
+    "points": 25,
+    "basis": "Mint authority is still held by a wallet, so supply can be inflated.",
+    "citeKeys": [
+     "mint_authority"
+    ],
+    "cites": [
+     "helius-002"
+    ]
+   },
+   {
+    "id": "holder_concentration",
+    "points": 20,
+    "basis": "Top 10 accounts hold more than half of supply.",
+    "citeKeys": [
+     "top10_of_supply"
+    ],
+    "cites": [
+     "helius-003",
+     "helius-004"
+    ]
+   }
+  ]
+ },
+ "network": "solana"
+}

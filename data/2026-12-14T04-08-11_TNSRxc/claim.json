@@ -1,0 +1,12 @@
+{
+ "runId": "2026-12-14T04-08-11_TNSRxc",
+ "fingerprintInput": {
+  "facts": [],
+  "score": {
+   "total": 0,
+   "band": "low",
+   "rules": []
+  },
+  "network": "solana"
+ }
+}

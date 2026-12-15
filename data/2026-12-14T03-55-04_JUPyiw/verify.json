@@ -1,0 +1,509 @@
+{
+ "ok": true,
+ "factsChecked": 38,
+ "records": 8,
+ "integrityOk": true,
+ "brokenRecords": [],
+ "checks": [
+  {
+   "key": "name",
+   "value": "Jupiter (JUP)",
+   "display": "Jupiter (JUP)",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "chain",
+   "value": "solana",
+   "display": "solana",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "contract",
+   "value": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "display": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "categories",
+   "value": [
+    "Decentralized Exchange (DEX)",
+    "Exchange-based Tokens",
+    "Decentralized Finance (DeFi)",
+    "Perpetuals",
+    "Solana Ecosystem",
+    "Launchpad",
+    "GMCI DeFi Index",
+    "Dex Aggregator",
+    "GMCI Index",
+    "Made in USA",
+    "Unichain Ecosystem"
+   ],
+   "display": "Decentralized Exchange (DEX), Exchange-based Tokens, Decentralized Finance (DeFi), Perpetuals",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "price",
+   "value": 0.202584,
+   "display": "$0.20",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "mcap",
+   "value": 672253916,
+   "display": "$672.25M",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "fdv",
+   "value": 1389619581,
+   "display": "$1.39B",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "volume24h",
+   "value": 38319473,
+   "display": "$38.32M",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "turnover",
+   "value": 0.05700148721781488,
+   "display": "5.70%",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "chg_24h",
+   "value": 0.012583800000000001,
+   "display": "1.26%",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "chg_7d",
+   "value": -0.0509089,
+   "display": "-5.09%",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "chg_30d",
+   "value": -0.2219194,
+   "display": "-22.19%",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "ath",
+   "value": 2,
+   "display": "$2.00",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "from_ath",
+   "value": -0.8987080000000001,
+   "display": "-89.87%",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "circ",
+   "value": 3319369204.37,
+   "display": "3.32B",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "total_supply",
+   "value": 6861485413.205723,
+   "display": "6.86B",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "float",
+   "value": 0.4837683102818363,
+   "display": "48.38%",
+   "reproduced": true,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (d72116e2)"
+   ]
+  },
+  {
+   "key": "chart_points",
+   "value": 31,
+   "display": "31",
+   "reproduced": true,
+   "cites": [
+    "coingecko-002"
+   ],
+   "details": [
+    "coingecko-002: ok (3c9944d8)"
+   ]
+  },
+  {
+   "key": "chart_first",
+   "value": 0.24807587242807613,
+   "display": "$0.25",
+   "reproduced": true,
+   "cites": [
+    "coingecko-002"
+   ],
+   "details": [
+    "coingecko-002: ok (3c9944d8)"
+   ]
+  },
+  {
+   "key": "chart_last",
+   "value": 0.20266833160687864,
+   "display": "$0.20",
+   "reproduced": true,
+   "cites": [
+    "coingecko-002"
+   ],
+   "details": [
+    "coingecko-002: ok (3c9944d8)"
+   ]
+  },
+  {
+   "key": "chart_ret",
+   "value": -0.1830389242483158,
+   "display": "-18.30%",
+   "reproduced": true,
+   "cites": [
+    "coingecko-002"
+   ],
+   "details": [
+    "coingecko-002: ok (3c9944d8)"
+   ]
+  },
+  {
+   "key": "volatility",
+   "value": 0.06242605556943795,
+   "display": "6.24%",
+   "reproduced": true,
+   "cites": [
+    "coingecko-002"
+   ],
+   "details": [
+    "coingecko-002: ok (3c9944d8)"
+   ]
+  },
+  {
+   "key": "ann_vol",
+   "value": 1.19264811704663,
+   "display": "119.3%",
+   "reproduced": true,
+   "cites": [
+    "coingecko-002"
+   ],
+   "details": [
+    "coingecko-002: ok (3c9944d8)"
+   ]
+  },
+  {
+   "key": "up_days",
+   "value": 0.5,
+   "display": "50.0%",
+   "reproduced": true,
+   "cites": [
+    "coingecko-002"
+   ],
+   "details": [
+    "coingecko-002: ok (3c9944d8)"
+   ]
+  },
+  {
+   "key": "mdd",
+   "value": -0.2755565961844919,
+   "display": "-27.56%",
+   "reproduced": true,
+   "cites": [
+    "coingecko-002"
+   ],
+   "details": [
+    "coingecko-002: ok (3c9944d8)"
+   ]
+  },
+  {
+   "key": "vol_trend",
+   "value": -0.33237594916292146,
+   "display": "-33.2%",
+   "reproduced": true,
+   "cites": [
+    "coingecko-002"
+   ],
+   "details": [
+    "coingecko-002: ok (3c9944d8)"
+   ]
+  },
+  {
+   "key": "mint_authority",
+   "value": "revoked",
+   "display": "revoked",
+   "reproduced": true,
+   "cites": [
+    "helius-003"
+   ],
+   "details": [
+    "helius-003: ok (1e4f797d)"
+   ]
+  },
+  {
+   "key": "freeze_authority",
+   "value": "revoked",
+   "display": "revoked",
+   "reproduced": true,
+   "cites": [
+    "helius-003"
+   ],
+   "details": [
+    "helius-003: ok (1e4f797d)"
+   ]
+  },
+  {
+   "key": "chain_supply",
+   "value": 6861485325.994757,
+   "display": "6.86B",
+   "reproduced": true,
+   "cites": [
+    "helius-003"
+   ],
+   "details": [
+    "helius-003: ok (1e4f797d)"
+   ]
+  },
+  {
+   "key": "decimals",
+   "value": 6,
+   "display": "6",
+   "reproduced": true,
+   "cites": [
+    "helius-003"
+   ],
+   "details": [
+    "helius-003: ok (1e4f797d)"
+   ]
+  },
+  {
+   "key": "sampled_accounts",
+   "value": 3000,
+   "display": "3000",
+   "reproduced": true,
+   "cites": [
+    "helius-004",
+    "helius-005",
+    "helius-006"
+   ],
+   "details": [
+    "helius-004: ok (13456aaf)",
+    "helius-005: ok (3259dad7)",
+    "helius-006: ok (0d16f29c)"
+   ]
+  },
+  {
+   "key": "sampled_owners",
+   "value": 2995,
+   "display": "2995",
+   "reproduced": true,
+   "cites": [
+    "helius-004",
+    "helius-005",
+    "helius-006"
+   ],
+   "details": [
+    "helius-004: ok (13456aaf)",
+    "helius-005: ok (3259dad7)",
+    "helius-006: ok (0d16f29c)"
+   ]
+  },
+  {
+   "key": "sampled_cover",
+   "value": 0.0004658224767364958,
+   "display": "<0.1%",
+   "reproduced": true,
+   "cites": [
+    "helius-004",
+    "helius-005",
+    "helius-006",
+    "helius-007"
+   ],
+   "details": [
+    "helius-004: ok (13456aaf)",
+    "helius-005: ok (3259dad7)",
+    "helius-006: ok (0d16f29c)",
+    "helius-007: ok (f11e6907)"
+   ]
+  },
+  {
+   "key": "top1_share",
+   "value": 0.24966232817135206,
+   "display": "24.97%",
+   "reproduced": true,
+   "cites": [
+    "helius-004",
+    "helius-005",
+    "helius-006"
+   ],
+   "details": [
+    "helius-004: ok (13456aaf)",
+    "helius-005: ok (3259dad7)",
+    "helius-006: ok (0d16f29c)"
+   ]
+  },
+  {
+   "key": "top10_share",
+   "value": 0.5610031967050318,
+   "display": "56.10%",
+   "reproduced": true,
+   "cites": [
+    "helius-004",
+    "helius-005",
+    "helius-006"
+   ],
+   "details": [
+    "helius-004: ok (13456aaf)",
+    "helius-005: ok (3259dad7)",
+    "helius-006: ok (0d16f29c)"
+   ]
+  },
+  {
+   "key": "top10_owner",
+   "value": "7V5VkJtXp8XhPf1NJipPPER7X24GDmUU4WsEJhfu64Tj",
+   "display": "7V5VkJtX…64Tj",
+   "reproduced": true,
+   "cites": [
+    "helius-006"
+   ],
+   "details": [
+    "helius-006: ok (0d16f29c)"
+   ]
+  },
+  {
+   "key": "top10_of_supply",
+   "value": 0.00026132789854622945,
+   "display": "0.03%",
+   "reproduced": true,
+   "cites": [
+    "helius-004",
+    "helius-005",
+    "helius-006",
+    "helius-007"
+   ],
+   "details": [
+    "helius-004: ok (13456aaf)",
+    "helius-005: ok (3259dad7)",
+    "helius-006: ok (0d16f29c)",
+    "helius-007: ok (f11e6907)"
+   ]
+  },
+  {
+   "key": "owners_for_half",
+   "value": 7,
+   "display": "7",
+   "reproduced": true,
+   "cites": [
+    "helius-004",
+    "helius-005",
+    "helius-006"
+   ],
+   "details": [
+    "helius-004: ok (13456aaf)",
+    "helius-005: ok (3259dad7)",
+    "helius-006: ok (0d16f29c)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>groundtruth — token due diligence where every number traces to bytes</title>
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--dim:#8b949e;--line:#21262d;--accent:#58a6ff;--green:#3fb950}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;padding:48px 24px 96px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:34px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:19px;margin:38px 0 10px}
+p{color:var(--fg)}
+.lede{color:var(--dim);font-size:17px;margin:0 0 30px;max-width:70ch}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:#161b22;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px}
+pre{background:#161b22;border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--dim)}
+.cta{display:inline-block;background:var(--accent);color:#04131f;font-weight:600;padding:11px 20px;border-radius:8px;margin:6px 12px 6px 0}
+.cta.ghost{background:transparent;color:var(--accent);border:1px solid #30363d}
+.note{border-left:2px solid var(--line);padding-left:14px;color:var(--dim);font-size:14px}
+.ok{color:var(--green)}
+</style></head>
+<body><div class="wrap">
+<h1>groundtruth</h1>
+<p class="lede">Token due diligence for Solana where every number in the memo traces back to the exact bytes that produced it — and you can replay the derivation to check.</p>
+
+<a class="cta" href="batch.html">Open the batch view</a>
+<a class="cta ghost" href="https://github.com/ufo1898/groundtruth">Source on GitHub</a>
+
+<h2>What you are looking at</h2>
+<p>Each run is a self-contained folder: the raw API responses, a fact table derived from them, a rendered memo, and a verify report. Click any number in the memo and it names the record it came from; click the record and you see the response body that was actually received.</p>
+<p class="note">Nothing here is a forecast. There is no price target and no opinion about the future. Missing data stays missing — it is shown as a gap, never interpolated.</p>
+
+<h2>Runs</h2>
+<table>
+  <thead><tr><th>Token</th><th>Run</th><th>Facts</th><th>Risk band</th></tr></thead>
+  <tbody>
+      <tr>
+        <td><a href="runs/2026-12-12T21-06-45_DezXAZ/index.html">Bonk (BONK)</a></td>
+        <td class="mono">2026-12-12T21-06-45_DezXAZ</td>
+        <td>38</td>
+        <td>low 0/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-13T08-09-36_EPjFWd/index.html">USDC (USDC)</a></td>
+        <td class="mono">2026-12-13T08-09-36_EPjFWd</td>
+        <td>38</td>
+        <td>elevated 50/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T03-52-16_DezXAZ/index.html">Bonk (BONK)</a></td>
+        <td class="mono">2026-12-14T03-52-16_DezXAZ</td>
+        <td>38</td>
+        <td>low 0/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T03-54-36_EPjFWd/index.html">USDC (USDC)</a></td>
+        <td class="mono">2026-12-14T03-54-36_EPjFWd</td>
+        <td>38</td>
+        <td>elevated 50/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T03-55-04_JUPyiw/index.html">Jupiter (JUP)</a></td>
+        <td class="mono">2026-12-14T03-55-04_JUPyiw</td>
+        <td>38</td>
+        <td>low 0/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T03-56-41_EKpQGS/index.html">dogwifhat (WIF)</a></td>
+        <td class="mono">2026-12-14T03-56-41_EKpQGS</td>
+        <td>38</td>
+        <td>low 0/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T03-58-39_HZ1Jov/index.html">Pyth Network (PYTH)</a></td>
+        <td class="mono">2026-12-14T03-58-39_HZ1Jov</td>
+        <td>38</td>
+        <td>low 0/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T04-00-41_jtojto/index.html">Jito (JTO)</a></td>
+        <td class="mono">2026-12-14T04-00-41_jtojto</td>
+        <td>38</td>
+        <td>low 0/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T04-03-04_4k3Dyj/index.html">Raydium (RAY)</a></td>
+        <td class="mono">2026-12-14T04-03-04_4k3Dyj</td>
+        <td>38</td>
+        <td>low 0/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T04-05-05_orcaEK/index.html">Orca (ORCA)</a></td>
+        <td class="mono">2026-12-14T04-05-05_orcaEK</td>
+        <td>38</td>
+        <td>low 25/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T04-06-40_MNDEFz/index.html">Marinade (MNDE)</a></td>
+        <td class="mono">2026-12-14T04-06-40_MNDEFz</td>
+        <td>38</td>
+        <td>low 10/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T04-08-11_TNSRxc/index.html">2026-12-14T04-08-11_TNSRxc</a></td>
+        <td class="mono">2026-12-14T04-08-11_TNSRxc</td>
+        <td>0</td>
+        <td>low 0/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T04-08-12_DriFtu/index.html">Drift Protocol (DRIFT)</a></td>
+        <td class="mono">2026-12-14T04-08-12_DriFtu</td>
+        <td>29</td>
+        <td>low 0/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T04-11-55_85VBFQ/index.html">Wormhole (W)</a></td>
+        <td class="mono">2026-12-14T04-11-55_85VBFQ</td>
+        <td>38</td>
+        <td>low 0/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T23-52-23_CCDfDX/index.html">ChainGPT (CGPT)</a></td>
+        <td class="mono">2026-12-14T23-52-23_CCDfDX</td>
+        <td>38</td>
+        <td>high 70/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T23-53-48_Dfh5Dz/index.html">pippin (PIPPIN)</a></td>
+        <td class="mono">2026-12-14T23-53-48_Dfh5Dz</td>
+        <td>38</td>
+        <td>low 5/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T23-54-17_y1AZt4/index.html">Fartboy ($FARTBOY)</a></td>
+        <td class="mono">2026-12-14T23-54-17_y1AZt4</td>
+        <td>38</td>
+        <td>low 0/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T23-57-28_9wvorG/index.html">Artificial Liquid Intelligence (ALI)</a></td>
+        <td class="mono">2026-12-14T23-57-28_9wvorG</td>
+        <td>29</td>
+        <td>elevated 45/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-14T23-59-36_8SMMso/index.html">RHEA (RHEA)</a></td>
+        <td class="mono">2026-12-14T23-59-36_8SMMso</td>
+        <td>38</td>
+        <td>low 25/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-15T00-01-26_Bi11Je/index.html">Billions Network (BILL)</a></td>
+        <td class="mono">2026-12-15T00-01-26_Bi11Je</td>
+        <td>29</td>
+        <td>elevated 45/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-15T00-03-28_DvjbEs/index.html">Doodles (DOOD)</a></td>
+        <td class="mono">2026-12-15T00-03-28_DvjbEs</td>
+        <td>29</td>
+        <td>low 0/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-15T00-05-34_3joMRe/index.html">Simon's Cat (CAT)</a></td>
+        <td class="mono">2026-12-15T00-05-34_3joMRe</td>
+        <td>29</td>
+        <td>low 25/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-15T00-07-42_KENJSU/index.html">GRIFFAIN (GRIFFAIN)</a></td>
+        <td class="mono">2026-12-15T00-07-42_KENJSU</td>
+        <td>38</td>
+        <td>low 0/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-15T00-09-32_WETZjt/index.html">HumidiFi (WET)</a></td>
+        <td class="mono">2026-12-15T00-09-32_WETZjt</td>
+        <td>38</td>
+        <td>low 20/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-15T00-11-05_GWZGj6/index.html">Lingo (LINGO)</a></td>
+        <td class="mono">2026-12-15T00-11-05_GWZGj6</td>
+        <td>29</td>
+        <td>elevated 45/100</td>
+      </tr>
+      <tr>
+        <td><a href="runs/2026-12-15T00-13-15_DKu9ky/index.html">Ava AI (AVA)</a></td>
+        <td class="mono">2026-12-15T00-13-15_DKu9ky</td>
+        <td>29</td>
+        <td>low 0/100</td>
+      </tr>
+  </tbody>
+</table>
+
+<h2>How the provenance works</h2>
+<p>Every call goes through a recorder that writes the response to <code>raw/&lt;source&gt;-&lt;nnn&gt;.json</code> and hashes it. The derivation stage reads only those files, so the same bytes always produce the same facts. <code>verify</code> replays the whole derivation offline and compares, then re-hashes each record:</p>
+<pre>node src/cli.mjs inspect &lt;mint&gt; --days 30
+node src/cli.mjs batch mints.txt --days 30
+node src/cli.mjs verify &lt;run-id&gt;      # replay from stored bytes, no network</pre>
+<p>Both runs published here were built by that pipeline and both report <span class="ok">PASS</span> on replay.</p>
+
+<h2>Holder concentration</h2>
+<p>Token accounts are read through DAS and aggregated by owner, because one wallet spread across twenty addresses is one holder, not twenty. The sample size, the distinct owner count and the covered share of supply are all stated in the memo — a 3,000-account sample of a 90,000-holder token is evidence about the sample, not the population.</p>
+
+<p class="note" style="margin-top:36px">Built for the Superteam × Coingecko Long Tail hackathon.</p>
+</div></body></html>

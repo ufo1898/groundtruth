@@ -1,0 +1,33 @@
+{
+ "ok": false,
+ "factsChecked": 2,
+ "records": 5,
+ "integrityOk": true,
+ "brokenRecords": [],
+ "checks": [
+  {
+   "key": "name",
+   "value": "undefined ()",
+   "display": "undefined ()",
+   "reproduced": false,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (6bc1ea2a)"
+   ]
+  },
+  {
+   "key": "chain",
+   "value": "solana",
+   "display": "solana",
+   "reproduced": false,
+   "cites": [
+    "coingecko-001"
+   ],
+   "details": [
+    "coingecko-001: ok (6bc1ea2a)"
+   ]
+  }
+ ]
+}

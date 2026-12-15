@@ -1,0 +1,391 @@
+{
+ "runId": "2026-12-14T23-57-28_9wvorG",
+ "fingerprintInput": {
+  "facts": [
+   {
+    "key": "name",
+    "label": "Token",
+    "value": "Artificial Liquid Intelligence (ALI)",
+    "display": "Artificial Liquid Intelligence (ALI)",
+    "unit": null,
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": null
+   },
+   {
+    "key": "chain",
+    "label": "Chain",
+    "value": "solana",
+    "display": "solana",
+    "unit": null,
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": null
+   },
+   {
+    "key": "contract",
+    "label": "Contract",
+    "value": "9wvorGtBJ8gyLorFTmwXWcymPoGVUBn6MRzHwFpCdCeC",
+    "display": "9wvorGtBJ8gyLorFTmwXWcymPoGVUBn6MRzHwFpCdCeC",
+    "unit": null,
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": null
+   },
+   {
+    "key": "categories",
+    "label": "Categories",
+    "value": [
+     "Artificial Intelligence (AI)",
+     "NFT",
+     "Metaverse",
+     "Solana Ecosystem",
+     "Polygon Ecosystem",
+     "Ethereum Ecosystem",
+     "Cronos Ecosystem",
+     "Base Ecosystem",
+     "Multicoin Capital Portfolio",
+     "AI Agents",
+     "Alameda Research Portfolio",
+     "DeFiance Capital Portfolio",
+     "YZi Labs (Prev. Binance Labs) Portfolio",
+     "Airdropped Tokens by NFT Projects",
+     "Governance",
+     "Base Native"
+    ],
+    "display": "Artificial Intelligence (AI), NFT, Metaverse, Solana Ecosystem",
+    "unit": null,
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": null
+   },
+   {
+    "key": "price",
+    "label": "Price",
+    "value": 0.00090754,
+    "display": "$0.0009075",
+    "unit": "usd",
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": null
+   },
+   {
+    "key": "mcap",
+    "label": "Market cap",
+    "value": 8958242,
+    "display": "$8.96M",
+    "unit": "usd",
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": null
+   },
+   {
+    "key": "fdv",
+    "label": "Fully diluted valuation",
+    "value": 8958116,
+    "display": "$8.96M",
+    "unit": "usd",
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": null
+   },
+   {
+    "key": "volume24h",
+    "label": "24h volume",
+    "value": 85340,
+    "display": "$85.34K",
+    "unit": "usd",
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": null
+   },
+   {
+    "key": "turnover",
+    "label": "24h volume / market cap",
+    "value": 0.009526422706598014,
+    "display": "0.95%",
+    "unit": "pct",
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": "total_volume.usd / market_cap.usd"
+   },
+   {
+    "key": "chg_24h",
+    "label": "24h change",
+    "value": 0.0432457,
+    "display": "4.32%",
+    "unit": "pct",
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": "price_change_percentage_24h"
+   },
+   {
+    "key": "chg_7d",
+    "label": "7d change",
+    "value": -0.2488285,
+    "display": "-24.88%",
+    "unit": "pct",
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": "price_change_percentage_7d"
+   },
+   {
+    "key": "chg_30d",
+    "label": "30d change",
+    "value": 0.0368685,
+    "display": "3.69%",
+    "unit": "pct",
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": "price_change_percentage_30d"
+   },
+   {
+    "key": "ath",
+    "label": "All-time high",
+    "value": 0.201312,
+    "display": "$0.20",
+    "unit": "usd",
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": null
+   },
+   {
+    "key": "from_ath",
+    "label": "Drawdown from ATH",
+    "value": -0.9954918733110794,
+    "display": "-99.55%",
+    "unit": "pct",
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": "current_price.usd / ath.usd - 1"
+   },
+   {
+    "key": "circ",
+    "label": "Circulating supply",
+    "value": 9870903732,
+    "display": "9.87B",
+    "unit": "token",
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": null
+   },
+   {
+    "key": "total_supply",
+    "label": "Total supply",
+    "value": 9870765324.684261,
+    "display": "9.87B",
+    "unit": "token",
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": null
+   },
+   {
+    "key": "float",
+    "label": "Float (circulating / total)",
+    "value": 1.0000140219437081,
+    "display": "100.00%",
+    "unit": "pct",
+    "cites": [
+     "coingecko-001"
+    ],
+    "formula": "circulating_supply / total_supply"
+   },
+   {
+    "key": "mint_authority",
+    "label": "Mint authority",
+    "value": "BCD75RNBHrJJpW4dXVagL5mPjzRLnVZq4YirJdjEYMV7",
+    "display": "BCD75RNBHrJJpW4dXVagL5mPjzRLnVZq4YirJdjEYMV7",
+    "unit": null,
+    "cites": [
+     "helius-002"
+    ],
+    "formula": "data.parsed.info.mintAuthority"
+   },
+   {
+    "key": "freeze_authority",
+    "label": "Freeze authority",
+    "value": "revoked",
+    "display": "revoked",
+    "unit": null,
+    "cites": [
+     "helius-002"
+    ],
+    "formula": "data.parsed.info.freezeAuthority"
+   },
+   {
+    "key": "chain_supply",
+    "label": "On-chain supply",
+    "value": 6515051.75293598,
+    "display": "6.52M",
+    "unit": "token",
+    "cites": [
+     "helius-002"
+    ],
+    "formula": "supply / 10^decimals"
+   },
+   {
+    "key": "decimals",
+    "label": "Decimals",
+    "value": 8,
+    "display": "8",
+    "unit": null,
+    "cites": [
+     "helius-002"
+    ],
+    "formula": null
+   },
+   {
+    "key": "sampled_accounts",
+    "label": "Token accounts read",
+    "value": 2147,
+    "display": "2147",
+    "unit": null,
+    "cites": [
+     "helius-003",
+     "helius-004",
+     "helius-005"
+    ],
+    "formula": "sum(len(getTokenAccounts.result.token_accounts))"
+   },
+   {
+    "key": "sampled_owners",
+    "label": "Distinct owners in sample",
+    "value": 2091,
+    "display": "2091",
+    "unit": null,
+    "cites": [
+     "helius-003",
+     "helius-004",
+     "helius-005"
+    ],
+    "formula": "count(distinct owner)"
+   },
+   {
+    "key": "sampled_cover",
+    "label": "Share of supply covered by sample",
+    "value": 1,
+    "display": "100.0%",
+    "unit": "pct",
+    "cites": [
+     "helius-003",
+     "helius-004",
+     "helius-005",
+     "helius-006"
+    ],
+    "formula": "sum(amount)/10^decimals / getTokenSupply.uiAmount"
+   },
+   {
+    "key": "top1_share",
+    "label": "Largest owner share of sample",
+    "value": 0.265381940763739,
+    "display": "26.54%",
+    "unit": "pct",
+    "cites": [
+     "helius-003",
+     "helius-004",
+     "helius-005"
+    ],
+    "formula": "owners[0].amt / sum(owners)"
+   },
+   {
+    "key": "top10_share",
+    "label": "Top 10 owners share of sample",
+    "value": 0.5195752157479958,
+    "display": "51.96%",
+    "unit": "pct",
+    "cites": [
+     "helius-003",
+     "helius-004",
+     "helius-005"
+    ],
+    "formula": "sum(owners[0:10]) / sum(owners)"
+   },
+   {
+    "key": "top10_owner",
+    "label": "Largest owner",
+    "value": "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1",
+    "display": "5Q544fKr…e4j1",
+    "unit": null,
+    "cites": [
+     "helius-005"
+    ],
+    "formula": null
+   },
+   {
+    "key": "top10_of_supply",
+    "label": "Top 10 owners share of total supply",
+    "value": 0.5195752157479958,
+    "display": "51.96%",
+    "unit": "pct",
+    "cites": [
+     "helius-003",
+     "helius-004",
+     "helius-005",
+     "helius-006"
+    ],
+    "formula": "sum(owners[0:10])/10^decimals / totalSupply"
+   },
+   {
+    "key": "owners_for_half",
+    "label": "Owners holding half of sample",
+    "value": 9,
+    "display": "9",
+    "unit": null,
+    "cites": [
+     "helius-003",
+     "helius-004",
+     "helius-005"
+    ],
+    "formula": "count of top owners until cumulative >= 50%"
+   }
+  ],
+  "score": {
+   "total": 45,
+   "band": "elevated",
+   "rules": [
+    {
+     "id": "mint_authority_live",
+     "points": 25,
+     "basis": "Mint authority is still held by a wallet, so supply can be inflated.",
+     "citeKeys": [
+      "mint_authority"
+     ],
+     "cites": [
+      "helius-002"
+     ]
+    },
+    {
+     "id": "holder_concentration",
+     "points": 20,
+     "basis": "Top 10 accounts hold more than half of supply.",
+     "citeKeys": [
+      "top10_of_supply"
+     ],
+     "cites": [
+      "helius-003",
+      "helius-004",
+      "helius-005",
+      "helius-006"
+     ]
+    }
+   ]
+  },
+  "network": "solana"
+ }
+}
